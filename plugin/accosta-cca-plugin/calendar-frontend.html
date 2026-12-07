@@ -1,0 +1,121 @@
+<div class="gp-front-cal">
+    <h2>Prenotazioni Garage</h2>
+    <?php if (current_user_can('manage_options')): ?>
+    <p><a class="button button-primary" href="<?php echo esc_url(admin_url('admin.php?page=gp-nuova-prenotazione')); ?>">Nuova prenotazione</a></p>
+    <?php endif; ?>
+
+    <!-- TAB NAVIGAZIONE -->
+    <div class="gp-front-cal--tabs">
+        <button class="nav-tab active" data-view="calendar">Calendario</button>
+        <button class="nav-tab" data-view="list">Lista</button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="gp-loading" class="gp-front-cal--loading">
+        <span>Caricamento...</span>
+    </div>
+
+    <!-- CALENDARIO -->
+    <div id="gp-calendar-wrap" class="gp-front-cal--view gp-front-cal--active">
+        <div class="gp-cal-toolbar">
+            <button class="gp-cal-prev" title="Mese precedente">‹</button>
+            <span class="gp-cal-title"></span>
+            <button class="gp-cal-next" title="Mese successivo">›</button>
+        </div>
+        <div id="gp-calendar"></div>
+    </div>
+
+    <!-- LISTA -->
+    <div id="gp-list-wrap" class="gp-front-cal--view" style="display:none;">
+        <div id="gp-list-content"></div>
+    </div>
+
+    <!-- MODALE EDIT -->
+    <div id="gp-edit-modal" class="gp-front-cal--modal" role="dialog" aria-modal="true" aria-label="Modifica prenotazione">
+        <div class="gp-front-cal--modal-content">
+            <div class="gp-front-cal--modal-header">
+                <h3>Modifica Prenotazione</h3>
+                <button class="gp-front-cal--modal-close" aria-label="Chiudi">&times;</button>
+            </div>
+            <form id="gp-edit-form">
+                <div id="gp-hours-admin" role="status" aria-live="polite" hidden style="padding:12px;margin:12px 0;background:#fff7e5;color:#603d0c;border:1px solid #a66512;"></div>
+                <input type="hidden" name="action" value="gp_update_booking">
+                <input type="hidden" name="booking_id" id="edit_booking_id">
+                <input type="hidden" name="nonce" id="edit_nonce">
+
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_code">Codice</label>
+                    <input type="text" id="edit_code" readonly>
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_name">Cliente</label>
+                    <input type="text" id="edit_name">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_email">Email</label>
+                    <input type="email" id="edit_email">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_phone">Telefono</label>
+                    <input type="text" id="edit_phone">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_plate">Targa</label>
+                    <input type="text" id="edit_plate">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_model">Modello</label>
+                    <input type="text" id="edit_model">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_date_in">Data Arrivo</label>
+                    <input type="date" id="edit_date_in">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_time_in">Ora Arrivo</label>
+                    <select id="edit_time_in"></select>
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_date_out">Data Partenza</label>
+                    <input type="date" id="edit_date_out">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_time_out">Ora Partenza</label>
+                    <select id="edit_time_out"></select>
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_price">Prezzo (€)</label>
+                    <input type="number" step="0.01" id="edit_price">
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_status">Stato</label>
+                    <select id="edit_status">
+                        <option value="confermata">Confermata</option>
+                        <option value="checkin">Check-in (Arrivato)</option>
+                        <option value="pagato">Pagato</option>
+                        <option value="cancellata">Cancellata</option>
+                    </select>
+                </div>
+                <div class="gp-front-cal--form-row">
+                    <label for="edit_notes">Note</label>
+                    <textarea id="edit_notes" rows="3"></textarea>
+                </div>
+
+                <div id="edit-action-buttons" style="margin-bottom:12px;"></div>
+
+                <div class="gp-front-cal--form-actions">
+                    <button type="button" class="gp-front-cal--btn gp-front-cal--btn-delete" id="btn-delete-booking">Elimina</button>
+                    <button type="submit" class="gp-front-cal--btn gp-front-cal--btn-save">Salva Modifiche</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER AZIONE (Mobile Friendly) -->
+    <div class="gp-front-cal--footer">
+        <a href="<?php echo esc_url(home_url('/#prenotazione')); ?>" class="gp-btn-add">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Nuova Prenotazione
+        </a>
+    </div>
+</div>

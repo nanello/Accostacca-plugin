@@ -1,0 +1,8 @@
+Accosta ccà Plugin 3.8.1
+Copyright (C) 2026 Accosta ccà contributors
+
+Original project code: GPL-3.0-only, see LICENSE.
+Bundled third-party components retain their original licenses and attribution.
+The bundled QR generator namespace was renamed to AccostaQR for this fork;
+its upstream copyright and MIT license have been preserved.
+The identity logo was generated for Accosta ccà and is included under LICENSE.

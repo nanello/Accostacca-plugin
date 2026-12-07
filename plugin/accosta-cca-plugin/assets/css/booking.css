@@ -1,0 +1,1015 @@
+/* {{accosta_name}} - Prenotazioni Hyer Style v3.0.0 */
+
+/* ============================================
+   1. RESET & BASE
+   ============================================ */
+.gp-booking-wrapper * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.gp-booking-wrapper {
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) 0;
+}
+
+/* ============================================
+   2. HEADER (Editorial)
+   ============================================ */
+.gp-booking-wrapper .booking-header {
+    padding: var(--spacing-md) 0 0 0;
+    text-align: center;
+    border-bottom: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+}
+
+/* Nascondi "{{accosta_name}}" */
+.gp-booking-wrapper .booking-header h2 {
+    display: none;
+}
+
+/* Nascondi "Prenota il tuo posto" */
+.gp-booking-wrapper .booking-header p {
+    display: none;
+}
+
+.gp-booking-wrapper .lang-switcher-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.gp-booking-wrapper .lang-dropdown-btn {
+    background: transparent;
+    border: 1px solid #d5d3d4;
+    color: #000d10;
+    padding: 6px 12px;
+    border-radius: 1000px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.gp-booking-wrapper .lang-dropdown-btn:hover {
+    background: #000d10;
+    color: #ffffff;
+    border-color: #000d10;
+}
+
+.gp-booking-wrapper .lang-dropdown {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #d5d3d4;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    min-width: 80px;
+    overflow: hidden;
+}
+
+.gp-booking-wrapper .lang-dropdown.open {
+    display: block;
+}
+
+.gp-booking-wrapper .lang-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: #ffffff;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000d10;
+    transition: background 0.15s ease;
+}
+
+.gp-booking-wrapper .lang-dropdown button:hover {
+    background: #f0f4f8;
+}
+
+.gp-booking-wrapper .booking-header h2 {
+    color: #000d10;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+
+
+/* ============================================
+   3. TOGGLE GROUP
+   ============================================ */
+.gp-booking-wrapper .toggle-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Lang switcher inline nel toggle-group */
+.gp-booking-wrapper .toggle-group .lang-switcher-wrapper {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.gp-booking-wrapper .toggle-group .lang-dropdown {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #d5d3d4;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.gp-booking-wrapper .toggle-btn {
+    flex: 1;
+    max-width: 200px;
+    padding: 12px 16px;
+    border: 1px solid #d5d3d4;
+    background: #ffffff;
+    border-radius: 1000px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000d10;
+    transition: all 0.2s ease;
+}
+
+.gp-booking-wrapper .toggle-btn:hover {
+    border-color: #AA574E;
+    background: #f8fbff;
+}
+
+.gp-booking-wrapper .toggle-btn.active {
+    border-color: #AA574E;
+    background: #AA574E;
+    color: #ffffff;
+}
+
+/* ============================================
+   3.5. VEHICLE TOGGLE BUTTON
+   ============================================ */
+.gp-booking-wrapper .vehicle-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #d5d3d4;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #000d10;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 0;
+    user-select: none;
+}
+
+.gp-booking-wrapper .vehicle-toggle-btn:hover {
+    border-color: #AA574E;
+    background: #f8fbff;
+}
+
+.gp-booking-wrapper .vehicle-toggle-btn.active {
+    border-color: #AA574E;
+    background: #AA574E;
+    color: #ffffff;
+    border-radius: 12px 12px 0 0;
+    border-bottom-color: transparent;
+}
+
+.gp-booking-wrapper .vehicle-toggle-btn.active .vehicle-toggle-chevron {
+    transform: rotate(180deg);
+}
+
+.gp-booking-wrapper .vehicle-selected-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.gp-booking-wrapper .vehicle-toggle-btn .vehicle-selected-icon:not([src=""]) {
+    opacity: 1;
+}
+
+.gp-booking-wrapper .vehicle-toggle-btn.active .vehicle-selected-icon:not([src=""]) {
+    filter: brightness(0) invert(1);
+}
+
+.gp-booking-wrapper .vehicle-toggle-text {
+    flex: 1;
+    text-align: left;
+}
+
+.gp-booking-wrapper .vehicle-toggle-chevron {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+/* ============================================
+   4. VEHICLE SELECT GRID
+   ============================================ */
+.gp-booking-wrapper .vehicle-select-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.25s ease;
+    margin-top: 0;
+}
+
+.gp-booking-wrapper .vehicle-select-grid.open {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 8px;
+}
+
+.gp-booking-wrapper .vehicle-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px;
+    border: 1px solid #d5d3d4;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    background: #ffffff;
+}
+
+.gp-booking-wrapper .vehicle-icon-box {
+    margin-bottom: 10px;
+}
+
+.gp-booking-wrapper .vehicle-icon-box img {
+    height: 56px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    filter: grayscale(100%);
+    transition: filter 0.2s ease;
+}
+
+.gp-booking-wrapper .vehicle-card:hover {
+    border-color: #AA574E;
+    background: #f8fbff;
+}
+
+.gp-booking-wrapper .vehicle-card:hover img {
+    filter: grayscale(0%);
+}
+
+.gp-booking-wrapper .vehicle-card.active {
+    border-color: #AA574E;
+    background: #AA574E;
+}
+
+.gp-booking-wrapper .vehicle-card.active img {
+    filter: grayscale(0%) brightness(0) invert(1);
+}
+
+.gp-booking-wrapper .vehicle-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000d10;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.gp-booking-wrapper .vehicle-rate {
+    font-size: 12px;
+    color: #8e8e95;
+    display: block;
+}
+
+.gp-booking-wrapper .vehicle-card.active .vehicle-name,
+.gp-booking-wrapper .vehicle-card.active .vehicle-rate {
+    color: #ffffff;
+}
+
+.gp-booking-wrapper .vehicle-card input[type="radio"] {
+    display: none;
+}
+
+/* ============================================
+   5. DATE & TIME INPUTS
+   ============================================ */
+.gp-booking-wrapper .date-section {
+    margin-bottom: 24px;
+}
+
+.gp-booking-wrapper .date-section.hidden {
+    display: none;
+}
+
+.gp-booking-wrapper .input-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .input-group {
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .input-group label,
+.gp-booking-wrapper .form-input label:not(.sr-only) {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000d10;
+    margin-bottom: 8px;
+}
+
+.gp-booking-wrapper input,
+.gp-booking-wrapper select,
+.gp-booking-wrapper textarea {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid #d5d3d4;
+    border-radius: 0;
+    font-size: 16px;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+    transition: border-color 0.2s ease;
+    background: transparent;
+    color: #000d10;
+    min-height: auto;
+}
+
+.gp-booking-wrapper input[type="checkbox"] {
+    padding: 0 !important;
+    width: auto !important;
+}
+
+.gp-booking-wrapper input::placeholder,
+.gp-booking-wrapper textarea::placeholder {
+    color: #8e8e95;
+}
+
+.gp-booking-wrapper input:focus,
+.gp-booking-wrapper select:focus,
+.gp-booking-wrapper textarea:focus {
+    border-bottom-color: #000d10;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Phone wrapper */
+.gp-booking-wrapper .phone-wrapper {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid #d5d3d4;
+}
+
+.gp-booking-wrapper .phone-wrapper select {
+    width: 90px;
+    flex-shrink: 0;
+    font-size: 14px;
+    padding: 14px 8px;
+    border: none;
+    border-right: 1px solid #d5d3d4;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 0;
+    min-height: auto;
+}
+
+.gp-booking-wrapper .phone-wrapper select:focus {
+    border-bottom-color: #000d10;
+    outline: none;
+    box-shadow: none;
+}
+
+.gp-booking-wrapper .phone-wrapper input {
+    border: none;
+    padding: 14px 0;
+    flex: 1;
+}
+
+/* Info icon */
+.gp-booking-wrapper .info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #000d10;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.gp-booking-wrapper .form-input label:has(.info-icon) {
+    position: relative;
+}
+
+.gp-booking-wrapper .info-tooltip {
+    display: none;
+    position: absolute;
+    top: -4px;
+    left: 24px;
+    background: #000d10;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    max-width: 240px;
+    white-space: normal;
+    z-index: 99999;
+    line-height: 1.4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.gp-booking-wrapper .info-tooltip.show {
+    display: block;
+}
+
+/* ============================================
+   6. FORM ROWS
+   ============================================ */
+.gp-booking-wrapper .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .form-row.step2-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .form-row.step2-row.full-width {
+    grid-column: 1 / -1;
+}
+
+.gp-booking-wrapper .form-input {
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .form-input.full-width {
+    grid-column: 1 / -1;
+}
+
+/* ============================================
+   7. STEP 2 RECAP
+   ============================================ */
+.gp-booking-wrapper .step2-recap {
+    background: #f8fbff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+}
+
+.gp-booking-wrapper .recap-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 13px;
+    color: #000d10;
+    align-items: center;
+}
+
+.gp-booking-wrapper .recap-label {
+    font-weight: 600;
+    color: #8e8e95;
+}
+
+.gp-booking-wrapper .recap-value {
+    font-weight: 600;
+    color: #000d10;
+}
+
+.gp-booking-wrapper .recap-sep {
+    color: #d5d3d4;
+}
+
+/* ============================================
+   8. PREVENTIVO BOX
+   ============================================ */
+.gp-booking-wrapper .preventivo-box {
+    background: #f8fbff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.gp-booking-wrapper .preventivo-box .label {
+    font-size: 14px;
+    color: #8e8e95;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.gp-booking-wrapper .preventivo-box .price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #000d10;
+    margin: 6px 0;
+}
+
+.gp-booking-wrapper .preventivo-box .price.price-empty {
+    font-size: 18px;
+    font-weight: 500;
+    color: #8e8e95;
+}
+
+.gp-booking-wrapper .preventivo-box .price-details {
+    font-size: 13px;
+    color: #8e8e95;
+}
+
+/* ============================================
+   9. BUTTONS
+   ============================================ */
+.gp-booking-wrapper .btn-primary,
+.gp-booking-wrapper .btn-secondary {
+    width: 100%;
+    padding: 14px 24px;
+    border: 1px solid #AA574E;
+    border-radius: 1000px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.2s ease;
+    font-family: var(--font-body, 'Outfit', sans-serif);
+}
+
+.gp-booking-wrapper .btn-primary {
+    background: #AA574E;
+    color: #ffffff;
+}
+
+.gp-booking-wrapper .btn-primary:hover {
+    background: #c46a61;
+    border-color: #c46a61;
+}
+
+.gp-booking-wrapper .btn-primary:disabled {
+    background: #e0e0e0;
+    border-color: #e0e0e0;
+    color: #8e8e95;
+    cursor: not-allowed;
+}
+
+.gp-booking-wrapper .btn-secondary {
+    background: transparent;
+    color: #000d10;
+}
+
+.gp-booking-wrapper .btn-secondary:hover {
+    background: #f8fbff;
+}
+
+/* ============================================
+   10. SCREENS (Review, Success)
+   ============================================ */
+.gp-booking-wrapper .screen {
+    display: none;
+    margin-top: 24px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+}
+
+.gp-booking-wrapper .screen.active {
+    display: block;
+}
+
+.gp-booking-wrapper .review-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #000d10;
+}
+
+.gp-booking-wrapper .review-container {
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .review-section {
+    background: #f8fbff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.gp-booking-wrapper .review-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.gp-booking-wrapper .review-item:last-child {
+    border-bottom: none;
+}
+
+.gp-booking-wrapper .review-label {
+    font-size: 14px;
+    color: #8e8e95;
+    font-weight: 600;
+}
+
+.gp-booking-wrapper .review-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000d10;
+    text-align: right;
+}
+
+.gp-booking-wrapper .review-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.gp-booking-wrapper .review-buttons .btn-primary,
+.gp-booking-wrapper .review-buttons .btn-secondary {
+    margin-top: 0;
+    flex: 1;
+}
+
+/* ============================================
+   11. SUCCESS SCREEN
+   ============================================ */
+.gp-booking-wrapper .success-screen {
+    display: none;
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.gp-booking-wrapper .success-screen.active {
+    display: block;
+}
+
+.gp-booking-wrapper .success-icon {
+    font-size: 56px;
+    color: #25D366;
+    margin-bottom: 16px;
+}
+
+.gp-booking-wrapper .success-screen h2 {
+    color: #000d10;
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.gp-booking-wrapper .success-screen p {
+    color: #8e8e95;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.gp-booking-wrapper .booking-code {
+    background: #f8fbff;
+    border: 2px solid #000d10;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #000d10;
+    margin: 24px 0;
+    display: inline-block;
+    min-width: 140px;
+    letter-spacing: 0.05em;
+}
+
+.gp-booking-wrapper .qr-code-container {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.gp-booking-wrapper #qrcode {
+    display: inline-block;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+}
+
+.gp-booking-wrapper #qrcode img,
+.gp-booking-wrapper #qrcode canvas {
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.gp-booking-wrapper .qr-label {
+    font-size: 13px;
+    color: #8e8e95;
+    margin-top: 12px;
+}
+
+/* ============================================
+   12. UTILITIES & ERROR
+   ============================================ */
+.gp-booking-wrapper .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.gp-booking-wrapper .error {
+    border-bottom-color: #e53e3e !important;
+}
+
+.gp-booking-wrapper .error-msg {
+    display: none;
+    color: #e53e3e;
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 600;
+}
+.gp-booking-wrapper .error-msg.visible {
+    display: block;
+}
+
+/* ============================================
+   13. SPINNER
+   ============================================ */
+.gp-booking-wrapper .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: gp-spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes gp-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   PRIVACY CHECKBOX
+   ============================================ */
+.gp-privacy-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #333;
+}
+.gp-privacy-check input[type="checkbox"] {
+    width: 36px !important;
+    height: 28px !important;
+    min-width: 36px !important;
+    min-height: 28px !important;
+    cursor: pointer;
+    border: 2px solid #AA574E;
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 12px 16px !important;
+    position: relative;
+    background: white;
+    flex-shrink: 0;
+}
+.gp-privacy-check input[type="checkbox"]:checked {
+    background: #AA574E;
+}
+.gp-privacy-check input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+.gp-privacy-check a {
+    color: #AA574E;
+    text-decoration: underline;
+}
+
+/* ============================================
+   14. RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .gp-booking-wrapper .input-row,
+    .gp-booking-wrapper .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .gp-booking-wrapper .booking-header {
+        padding: 24px 16px;
+    }
+    
+    .gp-booking-wrapper .booking-body {
+        padding: 16px;
+    }
+    
+    .gp-booking-wrapper .vehicle-select-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    
+    .gp-booking-wrapper .vehicle-toggle-btn {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+    
+    .gp-booking-wrapper .vehicle-selected-icon {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .gp-booking-wrapper .review-buttons {
+        flex-direction: column;
+    }
+    
+    .gp-booking-wrapper .phone-wrapper select {
+        width: 80px;
+    }
+    
+    .gp-booking-wrapper .phone-wrapper input {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .gp-booking-wrapper .toggle-group .lang-switcher-wrapper {
+        margin-left: 0;
+        margin-top: 8px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .gp-booking-wrapper .lang-dropdown {
+        position: static;
+        margin-top: 8px;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+    }
+    
+    .gp-booking-wrapper .lang-dropdown.open {
+        display: flex;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gp-booking-wrapper .vehicle-select-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .gp-booking-wrapper .vehicle-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 14px 16px;
+        gap: 12px;
+    }
+    
+    .gp-booking-wrapper .vehicle-icon-box {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    
+    .gp-booking-wrapper .vehicle-icon-box img {
+        height: 36px;
+        width: auto;
+    }
+    
+    .gp-booking-wrapper .vehicle-name {
+        flex: 1;
+        margin-bottom: 0;
+    }
+    
+    .gp-booking-wrapper .vehicle-rate {
+        margin-left: auto;
+        text-align: right;
+        flex-shrink: 0;
+    }
+    
+    .gp-booking-wrapper .booking-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .gp-booking-wrapper .booking-code {
+        font-size: 1.25rem;
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gp-booking-wrapper .vehicle-select-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .gp-booking-wrapper .booking-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .gp-booking-wrapper .booking-code {
+        font-size: 1.25rem;
+        padding: 12px;
+    }
+}
+
+.gp-booking-wrapper .booking-code { overflow-wrap:anywhere;word-break:break-word;max-width:100%;letter-spacing:1px; }
+
+/* Informational only: an out-of-hours selection remains bookable. */
+.gp-booking-wrapper .gp-hours-warning { margin:16px 0;padding:14px;border:1px solid #a66512;border-radius:8px;background:#fff7e5;color:#603d0c;text-align:left;font-size:14px;line-height:1.6; }
+.gp-booking-wrapper .gp-hours-warning p { margin:8px 0 0;color:inherit; }
+.gp-booking-wrapper .gp-hours-warning[hidden] { display:none!important; }
+/* Vehicle catalogue: public booking only; keep native controls accessible on mobile. */
+.gp-booking-wrapper [hidden] { display: none !important; }
+.gp-vehicle-picker { margin: 0 0 16px; padding: 16px; border: 1px solid #dce3e8; border-radius: 12px; background: #f7f9fa; }
+.gp-vehicle-picker h3 { margin: 0 0 12px; font-size: 18px; color: #214a62; }
+.gp-vehicle-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.gp-vehicle-modes button { flex: 1 1 130px; padding: 10px 12px; min-height: 44px; border: 1px solid #acbdc8; border-radius: 8px; background: white; color: #214a62; font: inherit; font-size: 14px; cursor: pointer; }
+.gp-vehicle-modes button.active { background: #214a62; color: white; border-color: #214a62; }
+.gp-vehicle-picker label { display: block; font-size: 14px; font-weight: 650; margin: 10px 0 5px; }
+.gp-vehicle-picker select, .gp-vehicle-picker input { display: block; width: 100%; min-height: 44px; padding: 10px 12px; margin: 0 0 8px; border: 1px solid #aab9c4; border-radius: 7px; background: white; color: #243949; font: inherit; font-size: 16px; }
+.gp-vehicle-picker :focus-visible { outline: 3px solid #4285b4; outline-offset: 2px; }
+.gp-vehicle-picker p { font-size: 14px; line-height: 1.5; margin: 10px 0; }
+.gp-vehicle-picker p:empty { display: none; }
+.gp-vehicle-help summary { cursor: pointer; color: #214a62; font-weight: 650; font-size: 14px; padding: 8px 0; }
+.gp-vehicle-help a { display: inline-block; background: #176441; color: white; padding: 10px 14px; border-radius: 7px; text-decoration: none; }
+.gp-booking-wrapper .vehicle-toggle-btn:disabled { opacity: 1; color: #214a62; cursor: default; border-color: #aab9c4; }
+.gp-booking-wrapper .vehicle-toggle-btn:disabled .vehicle-toggle-chevron { display: none; }
+.gp-booking-wrapper .gp-manual-categories { display: grid; max-height: none; opacity: 1; visibility: visible; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gp-booking-wrapper .gp-manual-categories .vehicle-name { white-space: normal; }
+@media (max-width: 420px) { .gp-vehicle-picker { padding: 12px; } .gp-booking-wrapper .gp-manual-categories { grid-template-columns: 1fr; } }
+.gp-booking-wrapper .gp-unknown-trigger { width:100%; padding:12px; min-height:44px; border:1px solid #aab9c4; border-radius:7px; background:white; color:#214a62; font:inherit; font-size:14px; cursor:pointer; }
+.gp-booking-wrapper .gp-unknown-dialog { position:fixed; inset:0; margin:auto; width:calc(100% - 32px); max-width:460px; padding:26px; border:0; border-radius:14px; color:#243949; box-shadow:0 20px 80px #0005; }
+.gp-booking-wrapper .gp-unknown-dialog:not([open]) { display:none; }
+.gp-booking-wrapper .gp-unknown-dialog::backdrop { background:#132a3bb3; }
+.gp-booking-wrapper .gp-unknown-dialog h3 { font-size:23px; line-height:1.25; margin-bottom:14px; }
+.gp-booking-wrapper .gp-unknown-dialog p { line-height:1.6; margin:0 0 20px; }
+.gp-booking-wrapper .gp-unknown-dialog a,.gp-booking-wrapper .gp-unknown-dialog button { display:block; width:100%; padding:13px 15px; margin-top:12px; text-align:center; border-radius:8px; font:inherit; cursor:pointer; }
+.gp-booking-wrapper .gp-unknown-dialog a { background:#176441; color:white; text-decoration:none; font-weight:700; }
+.gp-booking-wrapper .gp-unknown-dialog button { border:1px solid #b9c6cf; background:white; color:#214a62; }
+.gp-vehicle-picker .gp-combobox { position:relative; }
+.gp-vehicle-picker .gp-combobox input { padding-right:36px; }
+.gp-vehicle-picker .gp-combobox input:disabled { background:#edf1f4; color:#667887; cursor:not-allowed; }
+.gp-combo-chevron { position:absolute; right:14px; top:9px; color:#536b7c; pointer-events:none; font-size:20px; }
+.gp-vehicle-picker .gp-combo-options { position:absolute; z-index:50; top:calc(100% + 2px); left:0; right:0; max-height:260px; overflow-y:auto; overscroll-behavior:contain; background:white; border:1px solid #9aaebc; border-radius:8px; box-shadow:0 8px 24px #18354926; padding:4px; }
+.gp-vehicle-picker .gp-combo-options button { display:block; width:100%; min-height:44px; padding:11px 12px; border:0; border-radius:5px; background:white; color:#243949; text-align:left; font:inherit; font-size:16px; line-height:1.35; cursor:pointer; white-space:normal; }
+.gp-vehicle-picker .gp-combo-options button:hover,.gp-vehicle-picker .gp-combo-options .gp-combo-highlight { background:#e4eef5; }
+.gp-vehicle-picker .gp-combo-options button[aria-selected="true"] { font-weight:700; }
+.gp-vehicle-picker .gp-combo-empty { padding:10px 12px; margin:0; color:#536575; }
+@media (max-width:600px) { .gp-vehicle-picker .gp-combo-options { max-height:220px; } }
+
+/* Keep customer details readable on narrow screens: override the step-2 grid specificity. */
+@media (max-width: 600px) {
+    .gp-booking-wrapper .form-row.step2-row { grid-template-columns: minmax(0, 1fr); }
+    .gp-booking-wrapper .form-input { min-width: 0; }
+}

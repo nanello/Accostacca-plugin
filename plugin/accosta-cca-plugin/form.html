@@ -1,0 +1,351 @@
+<div class="gp-booking-wrapper">
+    <div class="booking-container">
+        <div class="booking-header">
+            <img src="<?php echo esc_url(AC_Brand::get('logo_url')); ?>" alt="" style="max-width:220px;height:auto"><h2 data-i18n="headerTitle">{{accosta_name}}</h2>
+        </div>
+
+        <div class="booking-body">
+            <!-- ============================================ -->
+            <!-- STEP 1: Dettagli parcheggio -->
+            <!-- ============================================ -->
+            <div id="step1Form">
+                <!-- TOGGLE TIPOLOGIA + LINGUA -->
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-type="daily"><span data-i18n="parkingDaily">Giornaliero</span></button>
+                    <button class="toggle-btn" data-type="hourly"><span data-i18n="parkingHourly">Orario</span></button>
+                    <div class="lang-switcher-wrapper">
+                        <button class="lang-dropdown-btn" id="langDropdownBtn">IT ▼</button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <button data-lang="it">IT</button>
+                            <button data-lang="en">EN</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORIA VEICOLO: TOGGLE + GRID -->
+                <section id="gpVehiclePicker" class="gp-vehicle-picker" aria-labelledby="gpVehicleTitle">
+                    <h3 id="gpVehicleTitle" data-vtext="title">Qual è il tuo veicolo?</h3>
+                    <div class="gp-vehicle-modes" role="group" aria-labelledby="gpVehicleTitle">
+                        <button type="button" data-mode="catalog" data-vtext="car">Autovetture</button>
+                        <button type="button" data-mode="moto" data-vtext="moto">Motocicli</button>
+                    </div>
+                    <div id="gpCatalogFields">
+                        <label for="gpBrandInput" id="gpBrandLabel" data-vtext="brand">Marca</label>
+                        <div class="gp-combobox" id="gpBrandCombo">
+                            <input type="text" id="gpBrandInput" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="gpBrandOptions" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Scrivi o seleziona la marca">
+                            <span class="gp-combo-chevron" aria-hidden="true">⌄</span>
+                            <div id="gpBrandOptions" class="gp-combo-options" role="listbox" aria-labelledby="gpBrandLabel" hidden></div>
+                        </div>
+                        <select id="gpVehicleBrand" aria-hidden="true" tabindex="-1" hidden></select>
+                        <label for="gpModelInput" id="gpModelLabel" data-vtext="model">Modello / versione</label>
+                        <div class="gp-combobox" id="gpModelCombo">
+                            <input type="text" id="gpModelInput" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="gpModelOptions" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Scrivi o seleziona il modello" disabled>
+                            <span class="gp-combo-chevron" aria-hidden="true">⌄</span>
+                            <div id="gpModelOptions" class="gp-combo-options" role="listbox" aria-labelledby="gpModelLabel" hidden></div>
+                        </div>
+                        <select id="gpVehicleModel" aria-hidden="true" tabindex="-1" hidden></select>
+                        <p id="gpModelEmpty" data-vtext="empty" hidden></p>
+                        <div id="gpVehicleSeatsGroup" hidden>
+                            <label for="gpVehicleSeats" data-vtext="seats">Posti omologati</label>
+                            <select id="gpVehicleSeats"></select>
+                        </div>
+                    </div>
+                    <p id="gpVehicleHint" role="status" aria-live="polite"></p>
+                    <button type="button" id="gpVehicleUnknown" class="gp-unknown-trigger" data-vtext="unknown">Non trovo il modello / Non so quale auto mi daranno</button>
+                </section>
+                <dialog id="gpUnknownDialog" class="gp-unknown-dialog" aria-labelledby="gpUnknownTitle">
+                    <h3 id="gpUnknownTitle" data-vtext="modalTitle">Ti aiutiamo a prenotare</h3>
+                    <p data-vtext="modalText">Non trovi la tua o non ne conosci il modello? Per continuare con la prenotazione, contattaci su WhatsApp, verifichiamo insieme il veicolo e la tariffa.</p>
+                    <a id="gpVehicleWhatsapp" href="{{accosta_contact_url}}" target="_blank" rel="noopener noreferrer" data-vtext="whatsapp">Continua su WhatsApp</a>
+                    <button type="button" id="gpUnknownBack" data-vtext="back">Torna alla scelta del veicolo</button>
+                </dialog>
+                <div id="gpBookingFields">
+                <button type="button" class="vehicle-toggle-btn" id="vehicleToggleBtn">
+                    <img class="vehicle-selected-icon" src="" alt="" id="vehicleSelectedIcon">
+                    <span class="vehicle-toggle-text" id="vehicleToggleText" data-i18n="vehicleSelect">Seleziona tipologia di veicolo</span>
+                    <svg class="vehicle-toggle-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="vehicle-select-grid" id="vehicleSelectGrid">
+                    <label class="vehicle-card" role="button" tabindex="0" data-type="moto">
+                        <div class="vehicle-icon-box">
+                            <img src="<?php echo GP_PLUGIN_URL; ?>assets/icons/moto.svg" alt="Moto" class="vehicle-icon">
+                        </div>
+                        <span class="vehicle-name" data-i18n="vehicleMoto">Moto e scooter</span>
+                        <span class="vehicle-rate" id="rateMoto"></span>
+                    </label>
+                    <label class="vehicle-card" role="button" tabindex="0" data-type="piccola">
+                        <div class="vehicle-icon-box">
+                            <img src="<?php echo GP_PLUGIN_URL; ?>assets/icons/piccola.svg" alt="Auto compatte" class="vehicle-icon">
+                        </div>
+                        <span class="vehicle-name" data-i18n="vehiclePiccola">Auto compatte</span>
+                        <span class="vehicle-rate" id="ratePiccola"></span>
+                    </label>
+                    <label class="vehicle-card" role="button" tabindex="0" data-type="grande">
+                        <div class="vehicle-icon-box">
+                            <img src="<?php echo GP_PLUGIN_URL; ?>assets/icons/grande.svg" alt="Auto medie e grandi" class="vehicle-icon">
+                        </div>
+                        <span class="vehicle-name" data-i18n="vehicleGrande">Auto medie e grandi</span>
+                        <span class="vehicle-rate" id="rateGrande"></span>
+                    </label>
+                    <label class="vehicle-card" role="button" tabindex="0" data-type="lusso">
+                        <div class="vehicle-icon-box">
+                            <img src="<?php echo GP_PLUGIN_URL; ?>assets/icons/lusso.svg" alt="Veicoli extra-large" class="vehicle-icon">
+                        </div>
+                        <span class="vehicle-name" data-i18n="vehicleLusso">Veicoli extra-large</span>
+                        <span class="vehicle-rate" id="rateLusso"></span>
+                    </label>
+                </div>
+
+                <!-- DATE/TIME INPUTS -->
+                <div class="date-section hidden" id="hourlySection">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="hourlyDate" data-i18n="labelDate">Data</label>
+                            <input type="date" id="hourlyDate">
+                        </div>
+                        <div class="input-group">
+                            <label for="hourlyStart" data-i18n="labelArrival">Arrivo</label>
+                            <select id="hourlyStart">
+                                <option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00" selected>10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="hourlyEnd" data-i18n="labelDeparture">Partenza</label>
+                        <select id="hourlyEnd">
+                            <option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00">10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00" selected>12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="date-section" id="dailySection">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="dailyArrivalDate" data-i18n="labelArrivalDate">Data arrivo</label>
+                            <input type="date" id="dailyArrivalDate">
+                        </div>
+                        <div class="input-group">
+                            <label for="dailyArrivalTime" data-i18n="labelArrivalTime">Ora arrivo</label>
+                            <select id="dailyArrivalTime">
+                                <option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00" selected>10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="dailyDepartureDate" data-i18n="labelDepartureDate">Data partenza</label>
+                            <input type="date" id="dailyDepartureDate">
+                        </div>
+                        <div class="input-group">
+                            <label for="dailyDepartureTime" data-i18n="labelDepartureTime">Ora partenza</label>
+                            <select id="dailyDepartureTime">
+                                <option value="00:00">00:00</option><option value="00:30">00:30</option><option value="01:00">01:00</option><option value="01:30">01:30</option><option value="02:00">02:00</option><option value="02:30">02:30</option><option value="03:00">03:00</option><option value="03:30">03:30</option><option value="04:00">04:00</option><option value="04:30">04:30</option><option value="05:00">05:00</option><option value="05:30">05:30</option><option value="06:00">06:00</option><option value="06:30">06:30</option><option value="07:00">07:00</option><option value="07:30">07:30</option><option value="08:00">08:00</option><option value="08:30">08:30</option><option value="09:00">09:00</option><option value="09:30">09:30</option><option value="10:00" selected>10:00</option><option value="10:30">10:30</option><option value="11:00">11:00</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="15:00">15:00</option><option value="15:30">15:30</option><option value="16:00">16:00</option><option value="16:30">16:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option><option value="21:00">21:00</option><option value="21:30">21:30</option><option value="22:00">22:00</option><option value="22:30">22:30</option><option value="23:00">23:00</option><option value="23:30">23:30</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gp-hours-warning" id="gpHoursStep1" role="status" aria-live="polite" hidden></div>
+
+                <!-- PREVENTIVO STEP 1 -->
+                <div class="preventivo-box" id="preventivoBoxStep1">
+                    <p class="label" data-i18n="preventivoLabel">Totale stimato</p>
+                    <p class="price" id="preventivoPriceStep1">€ 0,00</p>
+                    <p class="price-details" id="preventivoDetailsStep1"></p>
+                </div>
+
+                <!-- PULSANTE AVANTI STEP 1 -->
+                <button class="btn-primary" id="btnStep1Next" onclick="goToStep2()">
+                    <span data-i18n="submitBtn">Avanti</span>
+                </button>
+            </div>
+                </div>
+            <!-- END step1Form -->
+
+            <!-- ============================================ -->
+            <!-- STEP 2: Dati cliente -->
+            <!-- ============================================ -->
+            <div id="step2Form" style="display:none;">
+                <!-- RECIP ROW -->
+                <div class="step2-recap">
+                    <div class="recap-row">
+                        <span class="recap-label" data-i18n="recapParking">Tipo:</span>
+                        <span class="recap-value" id="recapParkingType">Giornaliero</span>
+                        <span class="recap-sep">|</span>
+                        <span class="recap-label" data-i18n="recapVehicle">Veicolo:</span>
+                        <span class="recap-value" id="recapVehicleType">Moto</span>
+                        <span class="recap-sep">|</span>
+                        <span class="recap-label" data-i18n="recapDates">Date:</span>
+                        <span class="recap-value" id="recapDates">--</span>
+                    </div>
+                </div>
+
+                <div class="gp-hours-warning" id="gpHoursSummary" role="status" aria-live="polite" hidden></div>
+
+                <!-- ROW 1: Nome | Targa+Modello -->
+                <div class="form-row step2-row">
+                    <div class="form-input">
+                        <label for="clientName" data-i18n="placeholderName">Nome e Cognome</label>
+                        <input type="text" id="clientName" placeholder="Nome e Cognome" data-i18n-ph="placeholderName">
+                        <span class="error-msg" id="errorName" data-i18n="errorName">Inserisci nome e cognome</span>
+                    </div>
+                    <div class="form-input">
+                        <label for="clientPlateModel">
+                            <span class="label-text" data-i18n="labelPlateModel">Targa</span>
+                            <span class="info-icon gp-info-trigger">?</span>
+                            <span class="info-tooltip" data-i18n="tooltipPlateModel">Se il veicolo è noleggiato indicare il modello o la categoria assicurata</span>
+                        </label>
+                        <input type="text" id="clientPlateModel" maxlength="30" placeholder="AB123CD" data-i18n-ph="placeholderPlateModel">
+                        <span class="error-msg" id="errorPlateModel" data-i18n="errorPlateModel">Inserisci targa e modello</span>
+                    </div>
+                </div>
+
+                <!-- ROW 2: Telefono (prefisso+numero) | Email -->
+                <div class="form-row step2-row">
+                    <div class="form-input">
+                        <label for="clientPhone" data-i18n="labelPhone">Telefono</label>
+                        <div class="phone-wrapper step2-phone">
+                            <select id="countryCode">
+                                <option value="+39" selected>IT +39</option>
+                                <option value="+33">FR +33</option>
+                                <option value="+49">DE +49</option>
+                                <option value="+44">GB +44</option>
+                                <option value="+1">US +1</option>
+                                <option value="custom">Altro (scrivi prefisso)</option>
+                            </select>
+                            <input type="text" id="clientCustomCode" placeholder="00" style="display:none; width:100%; max-width:120px;" maxlength="6">
+                            <input type="tel" id="clientPhone" placeholder="Numero" data-i18n-ph="placeholderPhone">
+                        </div>
+                        <span class="error-msg" id="errorPhone" data-i18n="errorPhone">Inserisci un numero valido</span>
+                    </div>
+                    <div class="form-input">
+                        <label for="clientEmail" data-i18n="placeholderEmail">Email</label>
+                        <input type="email" id="clientEmail" placeholder="Email" data-i18n-ph="placeholderEmail">
+                        <span class="error-msg" id="errorEmail" data-i18n="errorEmail">Inserisci un'email valida</span>
+                    </div>
+                </div>
+
+                <!-- NOTE (full width) -->
+                <div class="form-row step2-row full-width">
+                    <div class="form-input full-width">
+                        <label for="clientNote" data-i18n="placeholderNote">Note (opzionale)</label>
+                        <textarea id="clientNote" rows="2" placeholder="Note (opzionale)" data-i18n-ph="placeholderNote"></textarea>
+                    </div>
+                </div>
+
+                <!-- PRIVACY -->
+                <div class="form-row step2-row full-width">
+                    <div class="form-input full-width" style="display:flex; align-items:center;">
+                        <div class="gp-privacy-check">
+                            <input type="checkbox" id="bookingPrivacy" required>
+                            <label for="bookingPrivacy" data-i18n="privacyCheck">Ho letto e accetto la <a href="/privacy-policy/" target="_blank">Privacy Policy</a></label>
+                        </div>
+                    </div>
+                    <span class="error-msg" id="errorPrivacy">Devi accettare la Privacy Policy per continuare.</span>
+                </div>
+
+                <!-- PREVENTIVO STEP 2 -->
+                <div class="preventivo-box" id="preventivoBoxStep2">
+                    <p class="label" data-i18n="preventivoLabel">Totale stimato</p>
+                    <p class="price" id="preventivoPriceStep2">€ 0,00</p>
+                    <p class="price-details" id="preventivoDetailsStep2"></p>
+                </div>
+
+                <!-- PULSANTE CONFERMA -->
+                <button class="btn-primary" id="submitBtn" onclick="confirmBooking()">
+                    <span data-i18n="reviewConfirm">Conferma</span>
+                </button>
+
+                <!-- TORNA INDIETRO -->
+                <button class="btn-secondary" onclick="goToStep1()">
+                    <span data-i18n="backToStep1">Torna indietro</span>
+                </button>
+            </div>
+            <!-- END step2Form -->
+
+            <!-- ============================================ -->
+            <!-- REVIEW SCREEN (nascondi, usato solo come transizione) -->
+            <!-- ============================================ -->
+            <div class="screen" id="reviewScreen">
+                <h3 class="review-title" data-i18n="reviewTitle">Riepilogo Prenotazione</h3>
+                <div class="review-container">
+                    <div class="review-section">
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewParking">Tipologia</span>
+                            <span class="review-value" id="reviewParkingType"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewVehicle">Veicolo</span>
+                            <span class="review-value" id="reviewVehicle"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewDates">Date</span>
+                            <span class="review-value" id="reviewDates"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewCustomer">Cliente</span>
+                            <span class="review-value" id="reviewCustomer"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewPhone">Telefono</span>
+                            <span class="review-value" id="reviewPhone"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewEmail">Email</span>
+                            <span class="review-value" id="reviewEmail"></span>
+                        </div>
+                        <div class="review-item" id="reviewNotesRow" style="display:none;">
+                            <span class="review-label" data-i18n="reviewNotes">Note</span>
+                            <span class="review-value" id="reviewNotes"></span>
+                        </div>
+                        <div class="review-item">
+                            <span class="review-label" data-i18n="reviewTotal">Totale</span>
+                            <span class="review-value" id="reviewTotal"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gp-hours-warning" id="gpHoursReview" hidden></div>
+                <div class="review-buttons">
+                    <button class="btn-secondary" id="reviewBackBtn" onclick="goToStep2()" data-i18n="reviewBack">Torna indietro</button>
+                    <button class="btn-primary" id="reviewConfirmBtn" onclick="confirmBooking()" data-i18n="reviewConfirm">Conferma</button>
+                </div>
+            </div>
+            </div>
+            <!-- END mainForm -->
+
+            <!-- SUCCESS SCREEN -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">&#10003;</div>
+                <h2><span data-i18n="successTitle">Prenotazione Confermata!</span></h2>
+                <p>
+                    <span data-i18n="successMsg1">Grazie per aver prenotato con {{accosta_name}}.</span><br>
+                    
+                </p>
+                <div class="gp-hours-warning" id="gpHoursSuccess" role="status" aria-live="polite" hidden></div>
+                <div class="booking-code" id="bookingCode" hidden style="display:none;"></div>
+                
+                <div class="qr-code-container">
+                    <div id="qrcode"></div>
+                    
+                </div>
+                
+                <!-- CANCEL TEXT (4 languages, only visible one shown by JS) -->
+                <div style="text-align:center;margin:16px 0 0;padding:12px 0;border-top:2px solid #f0f0f0;">
+                    <p id="cancelTextIT" style="margin:0;color:#AA574E;font-size:13px;font-weight:600;display:none;">Contatta la struttura per modificare o annullare la prenotazione.</p>
+                    <p id="cancelTextEN" style="margin:0;color:#AA574E;font-size:13px;font-weight:600;display:none;">Contact us to modify or cancel your booking.</p>
+                    <p id="cancelTextFR" style="margin:0;color:#0066cc;font-size:13px;font-weight:600;display:none;">Contactez l’établissement pour modifier ou annuler votre réservation.</p>
+                    <p id="cancelTextES" style="margin:0;color:#0066cc;font-size:13px;font-weight:600;display:none;">Contacta con el establecimiento para modificar o cancelar tu reserva.</p>
+                </div>
+                
+                <p>
+                    <span data-i18n="successMsg3"> Riceverai una email di conferma</span><br>
+                    <span data-i18n="successMsg4">a breve con tutti i dettagli.</span>
+                </p>
+                
+                <button class="btn-primary" id="newBookingBtn" onclick="resetForm()" data-i18n="newBooking">Nuova Prenotazione</button>
+            </div>
+        </div>
+    </div>
+</div>
